@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fruit Cart Prototype — Products</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="scripts/app.js"></script>
+</head>
+<body data-page="products">
+  <div class="app-shell">
+    <nav class="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <span class="brand-icon">🍓</span>
+        <span class="brand-text">Fruit Cart</span>
+      </div>
+      <ul class="nav-list">
+        <li><a href="index.html" class="active"><span class="nav-short">P</span><span class="nav-label">Products</span></a></li>
+        <li><a href="product-details.html?id=apple"><span class="nav-short">D</span><span class="nav-label">ProductDetails</span></a></li>
+        <li><a href="cart.html"><span class="nav-short">C</span><span class="nav-label">ShoppingCart</span><span class="cart-count" aria-live="polite">0</span></a></li>
+        <li><a href="checkout.html"><span class="nav-short">O</span><span class="nav-label">Checkout</span></a></li>
+      </ul>
+    </nav>
+    <main class="content">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Products</p>
+          <h1>Fresh fruit shopping</h1>
+          <p>Choose fruits, set quantity, and add items to your cart.</p>
+        </div>
+      </header>
+      <section id="products-list" class="product-grid" aria-label="Product list"></section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,12 @@
+[
+  {"id":"apple","name":"Apple","description":"Fresh crisp apples with a sweet crunch.","pricePerUnit":1.2,"unit":"item","emoji":"🍎"},
+  {"id":"banana","name":"Banana","description":"Ripe bananas ready for snacking or smoothies.","pricePerUnit":0.3,"unit":"item","emoji":"🍌"},
+  {"id":"grapes","name":"Grapes","description":"Sweet seedless grapes perfect by the handful.","pricePerUnit":2.5,"unit":"pound","emoji":"🍇"},
+  {"id":"orange","name":"Orange","description":"Juicy oranges with bright citrus flavor.","pricePerUnit":0.8,"unit":"item","emoji":"🍊"},
+  {"id":"strawberry","name":"Strawberry","description":"Sweet strawberries for desserts or snacking.","pricePerUnit":3.0,"unit":"pound","emoji":"🍓"},
+  {"id":"pineapple","name":"Pineapple","description":"Tropical pineapple with sweet, tangy flavor.","pricePerUnit":4.0,"unit":"item","emoji":"🍍"},
+  {"id":"mango","name":"Mango","description":"Soft, juicy mangoes with rich tropical sweetness.","pricePerUnit":1.5,"unit":"item","emoji":"🥭"},
+  {"id":"peach","name":"Peach","description":"Velvety peaches with a fragrant, summer flavor.","pricePerUnit":1.8,"unit":"item","emoji":"🍑"},
+  {"id":"melon","name":"Melon","description":"Refreshing melon slices perfect for warm days.","pricePerUnit":0.9,"unit":"pound","emoji":"🍈"},
+  {"id":"cherry","name":"Cherry","description":"Bright cherries with sweet, tart flavor.","pricePerUnit":2.75,"unit":"ounce","emoji":"🍒"}
+]

@@ -1,0 +1,21 @@
+Navigation Bar — Expanded
+
++----------------------+-------------------------------+
+| [🍓] Fruit Cart       | Products                      |
+| -------------------- | ----------------------------- |
+| [P] Products         | [🍎] Apple       $1.20 / item |
+| [D] ProductDetails   | [Qty] [ + ] [Add to cart]     |
+| [C] ShoppingCart     | [🍌] Banana      $0.30 / item |
+| [O] Checkout         | [Qty] [ + ] [Add to cart]     |
++----------------------+-------------------------------+
+|                      | ...product list continues...  |
++----------------------+-------------------------------+
+
+Navigation Bar — Collapsed (< 300px)
+
++------+--------------------------------+
+| [P]  | Products                      |
+| [D]  | ProductDetails                |
+| [C]  | ShoppingCart                  |
+| [O]  | Checkout                      |
++------+--------------------------------+

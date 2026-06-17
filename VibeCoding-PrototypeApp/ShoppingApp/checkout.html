@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fruit Cart Prototype — Checkout</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="scripts/app.js"></script>
+</head>
+<body data-page="checkout">
+  <div class="app-shell">
+    <nav class="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <span class="brand-icon">🍓</span>
+        <span class="brand-text">Fruit Cart</span>
+      </div>
+      <ul class="nav-list">
+        <li><a href="index.html"><span class="nav-short">P</span><span class="nav-label">Products</span></a></li>
+        <li><a href="product-details.html?id=apple"><span class="nav-short">D</span><span class="nav-label">ProductDetails</span></a></li>
+        <li><a href="cart.html"><span class="nav-short">C</span><span class="nav-label">ShoppingCart</span><span class="cart-count" aria-live="polite">0</span></a></li>
+        <li><a href="checkout.html" class="active"><span class="nav-short">O</span><span class="nav-label">Checkout</span></a></li>
+      </ul>
+    </nav>
+    <main class="content">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Checkout</p>
+          <h1>Complete your order</h1>
+          <p>Review your order summary and press Process Order to finish.</p>
+        </div>
+      </header>
+      <section id="checkout-summary" class="checkout-summary"></section>
+      <button id="process-order" class="primary-button">Process Order</button>
+      <div id="checkout-message" class="message message-success" hidden>Your order has been processed!</div>
+    </main>
+  </div>
+</body>
+</html>

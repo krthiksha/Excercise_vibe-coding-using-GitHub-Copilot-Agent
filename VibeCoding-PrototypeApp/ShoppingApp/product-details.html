@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fruit Cart Prototype — Product Details</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="scripts/app.js"></script>
+</head>
+<body data-page="product-details">
+  <div class="app-shell">
+    <nav class="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <span class="brand-icon">🍓</span>
+        <span class="brand-text">Fruit Cart</span>
+      </div>
+      <ul class="nav-list">
+        <li><a href="index.html"><span class="nav-short">P</span><span class="nav-label">Products</span></a></li>
+        <li><a href="product-details.html?id=apple" class="active"><span class="nav-short">D</span><span class="nav-label">ProductDetails</span></a></li>
+        <li><a href="cart.html"><span class="nav-short">C</span><span class="nav-label">ShoppingCart</span><span class="cart-count" aria-live="polite">0</span></a></li>
+        <li><a href="checkout.html"><span class="nav-short">O</span><span class="nav-label">Checkout</span></a></li>
+      </ul>
+    </nav>
+    <main class="content">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Product Details</p>
+          <h1 id="detail-name">Fruit details</h1>
+          <p id="detail-description">Select a fruit from the products page to see more information.</p>
+        </div>
+      </header>
+      <section class="detail-card" id="product-detail-card">
+        <div class="detail-icon" id="detail-emoji">🍎</div>
+        <div class="detail-copy">
+          <p class="detail-price" id="detail-price"></p>
+          <p class="detail-unit" id="detail-unit"></p>
+          <div class="detail-actions">
+            <label for="detail-quantity">Quantity</label>
+            <div class="quantity-control">
+              <button type="button" class="qty-btn" id="detail-decrease">-</button>
+              <input type="number" id="detail-quantity" min="1" value="1" />
+              <button type="button" class="qty-btn" id="detail-increase">+</button>
+            </div>
+            <button type="button" id="detail-add" class="primary-button">Add to cart</button>
+          </div>
+          <a href="index.html" class="secondary-button">Back to Products</a>
+        </div>
+      </section>
+      <div id="detail-error" class="message message-warning" hidden>Product not found. Return to Products to choose a fruit.</div>
+    </main>
+  </div>
+</body>
+</html>

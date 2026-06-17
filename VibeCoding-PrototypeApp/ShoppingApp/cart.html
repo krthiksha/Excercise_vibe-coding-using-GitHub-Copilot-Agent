@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fruit Cart Prototype — Shopping Cart</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="scripts/app.js"></script>
+</head>
+<body data-page="cart">
+  <div class="app-shell">
+    <nav class="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <span class="brand-icon">🍓</span>
+        <span class="brand-text">Fruit Cart</span>
+      </div>
+      <ul class="nav-list">
+        <li><a href="index.html"><span class="nav-short">P</span><span class="nav-label">Products</span></a></li>
+        <li><a href="product-details.html?id=apple"><span class="nav-short">D</span><span class="nav-label">ProductDetails</span></a></li>
+        <li><a href="cart.html" class="active"><span class="nav-short">C</span><span class="nav-label">ShoppingCart</span><span class="cart-count" aria-live="polite">0</span></a></li>
+        <li><a href="checkout.html"><span class="nav-short">O</span><span class="nav-label">Checkout</span></a></li>
+      </ul>
+    </nav>
+    <main class="content">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Shopping Cart</p>
+          <h1>Your selected items</h1>
+          <p>Review your cart, update quantities, or remove items before checkout.</p>
+        </div>
+      </header>
+      <section id="cart-list" class="cart-list"></section>
+      <div class="cart-summary" id="cart-summary"></div>
+    </main>
+  </div>
+</body>
+</html>
