@@ -5,6 +5,7 @@ const state = {
 
 const cartCountElements = document.querySelectorAll('.cart-count');
 const page = document.body.dataset.page;
+let toastTimeout;
 
 async function loadProducts() {
   try {
@@ -33,22 +34,37 @@ function updateCartCount() {
   });
 }
 
+function showToast(message, type = 'success') {
+  const toast = document.getElementById('toast-banner');
+  if (!toast) return;
+  toast.textContent = message;
+  toast.className = `toast-banner ${type}`;
+  toast.classList.remove('hidden');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => {
+    toast.classList.add('hidden');
+  }, 3200);
+}
+
 function findProduct(id) {
-  return state.products.find(product => product.id === id);
+  const key = String(id);
+  return state.products.find(product => String(product.id) === key);
 }
 
 function addItemToCart(productId, quantity) {
-  const existing = state.cart.find(item => item.productId === productId);
+  const pid = String(productId);
+  const existing = state.cart.find(item => String(item.productId) === pid);
   if (existing) {
     existing.quantity += quantity;
   } else {
-    state.cart.push({ productId, quantity });
+    state.cart.push({ productId: pid, quantity });
   }
   saveCart();
 }
 
 function setCartQuantity(productId, quantity) {
-  const cartItem = state.cart.find(item => item.productId === productId);
+  const pid = String(productId);
+  const cartItem = state.cart.find(item => String(item.productId) === pid);
   if (!cartItem) return;
   cartItem.quantity = Math.max(1, quantity);
   state.cart = state.cart.filter(item => item.quantity > 0);
@@ -56,15 +72,17 @@ function setCartQuantity(productId, quantity) {
 }
 
 function removeCartItem(productId) {
-  state.cart = state.cart.filter(item => item.productId !== productId);
+  const pid = String(productId);
+  state.cart = state.cart.filter(item => String(item.productId) !== pid);
   saveCart();
 }
 
 function getCartItems() {
   return state.cart.map(item => {
     const product = findProduct(item.productId);
+    if (!product) return null;
     return { ...item, product, lineTotal: product.pricePerUnit * item.quantity };
-  });
+  }).filter(Boolean);
 }
 
 function renderProducts() {
@@ -104,6 +122,8 @@ function renderProductDetails() {
   const detailCard = document.getElementById('product-detail-card');
   const errorMessage = document.getElementById('detail-error');
 
+  if (!detailCard || !errorMessage) return;
+
   if (!product) {
     detailCard.hidden = true;
     errorMessage.hidden = false;
@@ -129,12 +149,10 @@ function renderProductDetails() {
     quantityInput.value = Number(quantityInput.value) + 1;
   });
 
-  addButton.addEventListener('click', () => {
+  // assign rather than addEventListener to avoid duplicate handlers
+  addButton.onclick = () => {
     addItemToCart(product.id, Number(quantityInput.value));
-    alert(`${product.name} added to cart.`);
-  });
-}
-
+    showToast(`${product.name} added to cart.`);
 function renderCart() {
   const cartList = document.getElementById('cart-list');
   const cartSummary = document.getElementById('cart-summary');
@@ -204,12 +222,9 @@ function renderCheckout() {
 
   confirmation.hidden = true;
   processButton.disabled = false;
-  processButton.addEventListener('click', () => {
+  processButton.onclick = () => {
     confirmation.hidden = false;
-    state.cart = [];
-    saveCart();
-    renderCheckout();
-  });
+    showToast('Order processed successfully! Thank you for your purchase.', 'success');
 }
 
 function formatPrice(value) {
@@ -240,9 +255,7 @@ function attachProductEvents() {
 
     if (action === 'add') {
       addItemToCart(id, quantity);
-      alert('Added to cart');
-    }
-  });
+      showToast('Added to cart.');
 }
 
 function attachCartEvents() {
@@ -260,18 +273,21 @@ function attachCartEvents() {
     if (action === 'decrease') {
       setCartQuantity(id, Math.max(1, quantity - 1));
       renderCart();
+      showToast('Cart updated.');
       return;
     }
 
     if (action === 'increase') {
       setCartQuantity(id, quantity + 1);
       renderCart();
+      showToast('Cart updated.');
       return;
     }
 
     if (action === 'remove') {
       removeCartItem(id);
       renderCart();
+      showToast('Item removed from cart.', 'warning');
     }
   });
 
@@ -281,6 +297,7 @@ function attachCartEvents() {
     const id = input.dataset.quantity;
     setCartQuantity(id, Number(input.value));
     renderCart();
+    showToast('Cart updated.');
   });
 }
 
